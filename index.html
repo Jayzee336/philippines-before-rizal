@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive historical timeline exploring Philippine society, politics, economy, religion, and social classes before José Rizal's birth.">
+<title>Before Rizal | Philippine History</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #f4eddf;
+    --paper-light: #faf6ed;
+    --ink: #30271e;
+    --muted: #776b5c;
+    --brown: #785439;
+    --gold: #b58a4b;
+    --line: #d8c8ad;
+    --red: #a34f3c;
+    --green: #536d53;
+    --blue: #506c7b;
+    --shadow: 0 12px 35px rgba(57, 40, 22, .08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a { color: inherit; }
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(244, 237, 223, .94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    min-height: 66px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--red); }
+
+/* HERO */
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 0 75px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero::after {
+    content: "1521";
+    position: absolute;
+    right: -15px;
+    bottom: -80px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(160px, 27vw, 340px);
+    font-weight: 800;
+    color: rgba(120, 84, 57, .055);
+    pointer-events: none;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 84px);
+    max-width: 760px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 610px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero-meta {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.hero-meta strong { color: var(--ink); }
+
+/* SECTION HEADINGS */
+
+section { padding: 85px 0; }
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 46px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 14px;
+}
+
+.section-number {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* HISTORICAL OVERVIEW */
+
+.overview {
+    background: var(--paper-light);
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.overview-card {
+    border: 1px solid var(--line);
+    padding: 23px 20px;
+    background: var(--paper);
+    border-radius: 4px;
+}
+
+.overview-card .icon {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.overview-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.overview-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+    background: var(--paper);
+}
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 58px;
+    padding-bottom: 48px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 4px solid var(--red);
+    z-index: 1;
+}
+
+.timeline-card {
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+}
+
+.timeline-year {
+    display: inline-block;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.timeline-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.timeline-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.fact {
+    padding: 15px;
+    background: #f1e8d8;
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+}
+
+.fact h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.fact p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.fact.social { border-color: var(--red); }
+.fact.political { border-color: var(--blue); }
+.fact.economic { border-color: var(--green); }
+.fact.religious { border-color: var(--gold); }
+
+/* SOCIAL CLASSES */
+
+.classes-section {
+    background: #eae0cf;
+}
+
+.class-intro {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 750px;
+}
+
+.class-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 38px 0 18px;
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.class-card {
+    background: var(--paper-light);
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.class-card .rank {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.class-card h3 {
+    font-size: 21px;
+    margin: 9px 0;
+}
+
+.class-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.class-card small {
+    display: block;
+    margin-top: 12px;
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.note {
+    padding: 18px 20px;
+    margin-top: 25px;
+    border-left: 3px solid var(--red);
+    background: rgba(255,255,255,.4);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SPANISH COLONIAL CLASSES */
+
+.colonial-classes {
+    margin-top: 48px;
+    padding-top: 35px;
+    border-top: 1px solid var(--line);
+}
+
+/* ENDING */
+
+.ending {
+    text-align: center;
+    padding: 85px 20px;
+    background: #30271e;
+    color: var(--paper-light);
+}
+
+.ending .eyebrow { color: #d5ac70; }
+
+.ending h2 {
+    font-size: clamp(36px, 6vw, 55px);
+    margin-bottom: 20px;
+}
+
+.ending p {
+    max-width: 650px;
+    margin: auto;
+    color: #c7b9a6;
+    font-size: 14px;
+}
+
+.ending .birth-year {
+    display: block;
+    color: #d5ac70;
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    margin-top: 25px;
+}
+
+/* SOURCES */
+
+.sources {
+    background: var(--paper-light);
+}
+
+.source-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.source-list a {
+    padding: 16px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    font-size: 12px;
+    color: var(--brown);
+    background: var(--paper);
+    transition: .2s;
+}
+
+.source-list a:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .nav-inner {
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .class-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    section { padding: 60px 0; }
+
+    .hero { min-height: 400px; }
+
+    .facts,
+    .class-grid,
+    .source-list {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item { padding-left: 42px; }
+
+    .timeline-card { padding: 19px; }
+
+    .timeline::before { left: 12px; }
+
+    .timeline-dot { left: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container nav-inner">
+        <div class="logo">BEFORE<span> RIZAL.</span></div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#classes">Social Classes</a></li>
+            <li><a href="#sources">References</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <div class="eyebrow">A Philippine Historical Timeline · Before 1861</div>
+        <h1>The Philippines <span>Before Rizal.</span></h1>
+        <p class="hero-description">
+            Before José Rizal was born, the Philippine archipelago
+            already had established communities, systems of leadership,
+            trade networks, and diverse religious traditions. Explore
+            how these societies developed and changed through time.
+        </p>
+        <div class="hero-meta">
+            <span><strong>900 CE</strong> Early written evidence</span>
+            <span><strong>1521</strong> Spanish expedition arrives</span>
+            <span><strong>1861</strong> Rizal is born</span>
+        </div>
+    </div>
+</header>
+
+<!-- OVERVIEW -->
+
+<section class="overview" id="overview">
+    <div class="container">
+        <div class="section-heading">
+            <div class="section-number">01 — THE BIG PICTURE</div>
+            <h2>Understanding the Society</h2>
+            <p>
+                Philippine society before Rizal's time was shaped by
+                indigenous traditions, regional trade, foreign contact,
+                and eventually more than three centuries of Spanish rule.
+            </p>
+        </div>
+
+        <div class="overview-grid">
+            <article class="overview-card">
+                <div class="icon">👥</div>
+                <h3>Social</h3>
+                <p>
+                    Communities had different social ranks and responsibilities.
+                    Family, kinship, and local customs played important roles.
+                    Spanish rule later introduced additional social divisions.
+                </p>
+            </article>
+
+            <article class="overview-card">
+                <div class="icon">🏛️</div>
+                <h3>Political</h3>
+                <p>
+                    Local communities were led by datus or other regional
+                    leaders. Under Spain, centralized colonial administration
+                    gradually replaced many independent political structures.
+                </p>
+            </article>
+
+            <article class="overview-card">
+                <div class="icon">⚖️</div>
+                <h3>Economic</h3>
+                <p>
+                    Agriculture, fishing, crafts, and regional trade supported
+                    early communities. Spanish rule introduced tribute,
+                    colonial monopolies, and the Manila-Acapulco trade.
+                </p>
+            </article>
+
+            <article class="overview-card">
+                <div class="icon">⛪</div>
+                <h3>Religious</h3>
+                <p>
+                    Indigenous spiritual beliefs existed alongside Islam
+                    and other influences. Catholicism spread widely in
+                    many lowland communities under Spanish colonization.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+
+<section class="timeline-section" id="timeline">
+    <div class="container">
+        <div class="section-heading">
+            <div class="section-number">02 — THROUGH THE CENTURIES</div>
+            <h2>A Journey Through Time</h2>
+            <p>
+                Follow the major developments that shaped Philippine
+                society before the birth of José Rizal.
+            </p>
+        </div>
+
+        <div class="timeline">
+
+            <!-- 900 CE -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">900 CE</span>
+                    <h3>The Laguna Copperplate Inscription</h3>
+                    <p>
+                        One of the oldest known written documents found
+                        in the Philippines. It provides evidence of
+                        organized communities, legal practices, and
+                        connections with other parts of Southeast Asia.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Communities had organized relationships,
+                                social ranks, and individuals with different
+                                responsibilities.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Local leaders and established authorities
+                                governed communities. The inscription
+                                mentions a recognized leader.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Trade, debts, and economic transactions
+                                were already part of community life.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Indigenous beliefs existed, alongside
+                                cultural influences from neighboring
+                                Asian societies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRECOLONIAL -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">BEFORE 1521 — PRECOLONIAL PERIOD</span>
+                    <h3>Independent Barangay Communities</h3>
+                    <p>
+                        Before Spanish colonization, the archipelago
+                        consisted of different communities with their own
+                        leaders, customs, and traditions. Not all areas
+                        followed the same political or social system.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Society commonly had a hierarchy of
+                                leaders, free people, and dependents.
+                                Family ties and community cooperation
+                                were important.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                A barangay was commonly led by a datu.
+                                Communities generally governed themselves
+                                through local customs and agreements.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                People practiced farming, fishing,
+                                weaving, metalworking, and trade with
+                                neighboring communities and foreign merchants.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Many communities practiced indigenous
+                                spiritual traditions involving anitos
+                                and nature. Islam was established in
+                                parts of Mindanao and Sulu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ISLAM -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">14TH–15TH CENTURIES</span>
+                    <h3>The Spread of Islam</h3>
+                    <p>
+                        Islam spread through trade, religious teachers,
+                        and political connections in parts of the
+                        southern Philippines, especially Sulu and
+                        Mindanao. Islamic communities developed
+                        organized political and religious institutions.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Muslim communities developed social
+                                structures influenced by Islamic teachings,
+                                kinship, and local traditions.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                The Sultanate of Sulu emerged around the
+                                15th century, strengthening regional
+                                political leadership.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Trade connected southern communities
+                                with Borneo, the Malay world, and other
+                                Southeast Asian regions.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Islam became an important part of
+                                community life, law, education,
+                                and leadership.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1521 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1521</span>
+                    <h3>The Arrival of Ferdinand Magellan</h3>
+                    <p>
+                        Ferdinand Magellan's Spanish expedition reached
+                        the archipelago. His forces became involved in
+                        local conflicts, and Magellan was killed during
+                        the Battle of Mactan against the forces of
+                        Lapulapu.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Local communities maintained their
+                                own customs and leadership despite
+                                the arrival of foreign explorers.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Local rulers made their own decisions
+                                and alliances. Lapulapu resisted
+                                Magellan's attempt to assert Spanish power.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Foreign expeditions were interested
+                                in reaching Asian trade networks
+                                and valuable spices.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Spanish missionaries introduced
+                                Christianity, while indigenous
+                                and Muslim traditions continued.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1565 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1565</span>
+                    <h3>Beginning of Permanent Spanish Colonization</h3>
+                    <p>
+                        Miguel López de Legazpi established the first
+                        permanent Spanish settlement in Cebu.
+                        Spanish authorities began expanding their
+                        control over different parts of the archipelago.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Traditional communities experienced
+                                changes as Spanish authorities and
+                                missionaries introduced new institutions
+                                and social arrangements.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Spanish colonial officials established
+                                settlements and gradually extended
+                                their authority over local communities.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Tribute collection and the encomienda
+                                system became tools of colonial
+                                administration.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholic missionaries began converting
+                                many communities, establishing churches
+                                and religious institutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1571 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1571</span>
+                    <h3>Manila Becomes the Colonial Capital</h3>
+                    <p>
+                        Spanish forces established their control over
+                        Manila, making it the center of colonial
+                        government and international commerce.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Different groups, including Spaniards,
+                                Chinese merchants, indigenous communities,
+                                and emerging mestizo populations,
+                                interacted in colonial society.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Manila became the center of Spanish
+                                colonial administration, with the
+                                governor-general representing royal authority.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Manila developed into a major trading
+                                center connecting Asia and Spanish
+                                territories in the Americas.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholic churches and religious orders
+                                gained influence in government,
+                                education, and daily life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1600s -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">17TH CENTURY</span>
+                    <h3>Expansion of Colonial Institutions</h3>
+                    <p>
+                        Spanish administration, missionary activities,
+                        and the town-based settlement system expanded.
+                        Many lowland communities were reorganized
+                        around churches and town centers.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                A more defined colonial social hierarchy
+                                developed. The principalia became important
+                                local intermediaries between officials
+                                and residents.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Towns and provinces were organized
+                                under colonial officials, while
+                                local leaders helped administer
+                                their communities.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Agriculture, tribute, forced labor
+                                obligations, and the Manila-Acapulco
+                                galleon trade shaped the economy.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholicism became dominant in many
+                                lowland areas. Islam and indigenous
+                                religions continued in other regions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1762 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1762–1764</span>
+                    <h3>The British Occupation of Manila</h3>
+                    <p>
+                        During the Seven Years' War, British forces
+                        captured Manila. Their occupation exposed
+                        the vulnerability of Spanish colonial control,
+                        although Spanish authority continued elsewhere.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                The occupation disrupted daily life
+                                and affected residents through
+                                conflict, insecurity, and displacement.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                British forces controlled Manila
+                                and nearby areas temporarily.
+                                Spanish authorities continued governing
+                                other territories.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Warfare disrupted trade and
+                                commercial activity, especially
+                                around Manila.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholic institutions continued
+                                operating, although the occupation
+                                created political and social uncertainty.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1815 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1815</span>
+                    <h3>End of the Manila-Acapulco Galleon Trade</h3>
+                    <p>
+                        The galleon trade between Manila and Acapulco
+                        officially ended. This marked an important
+                        change in the Philippines' colonial trading
+                        system and encouraged changes in commerce.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Merchants and local communities
+                                experienced changes as commercial
+                                opportunities and economic activities
+                                gradually shifted.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Spain continued its colonial
+                                administration, although the loss
+                                of the galleon route changed
+                                colonial economic priorities.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                The old trans-Pacific trade route
+                                ended, contributing to a gradual
+                                shift toward other forms of commerce.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholicism remained influential
+                                in education, community life,
+                                and colonial institutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1821 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1821</span>
+                    <h3>Direct Rule from Spain</h3>
+                    <p>
+                        Following Mexico's independence from Spain,
+                        the Philippines was no longer administered
+                        through the Viceroyalty of New Spain.
+                        Colonial administration came directly
+                        under the Spanish government.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Filipino and locally born Spanish
+                                residents continued to live under
+                                a colonial society with unequal
+                                access to privileges and authority.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                The colony became more directly
+                                connected to the government in Madrid.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                Colonial revenues and economic
+                                activities continued to support
+                                Spanish administration.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                The Catholic Church maintained
+                                significant influence in colonial
+                                communities and institutions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 1834 -->
+
+            <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span class="timeline-year">1834</span>
+                    <h3>Manila Opens to World Trade</h3>
+                    <p>
+                        Manila was officially opened to foreign
+                        trade, encouraging wider commercial
+                        connections with other countries.
+                        The nineteenth century brought significant
+                        economic and social changes.
+                    </p>
+
+                    <div class="facts">
+                        <div class="fact social">
+                            <h4>Social</h4>
+                            <p>
+                                Wealthy Filipino and mestizo families
+                                gained greater opportunities through
+                                trade and commerce. New social
+                                influences also entered the colony.
+                            </p>
+                        </div>
+                        <div class="fact political">
+                            <h4>Political</h4>
+                            <p>
+                                Spanish colonial authority remained,
+                                but economic developments increased
+                                contact with foreign powers and ideas.
+                            </p>
+                        </div>
+                        <div class="fact economic">
+                            <h4>Economic</h4>
+                            <p>
+                                International trade expanded.
+                                Export crops such as sugar,
+                                tobacco, and abaca became important.
+                            </p>
+                        </div>
+                        <div class="fact religious">
+                            <h4>Religious</h4>
+                            <p>
+                                Catholic institutions remained powerful,
+                                although increased foreign contact
+                                exposed communities to new ideas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- SOCIAL CLASSES -->
+
+<section class="classes-section" id="classes">
+    <div class="container">
+        <div class="section-heading">
+            <div class="section-number">03 — PEOPLE AND THEIR ROLES</div>
+            <h2>Classes of People in Society</h2>
+            <p>
+                Social status influenced a person's responsibilities,
+                privileges, and opportunities. The classifications
+                differed across regions and changed during Spanish rule.
+            </p>
+        </div>
+
+        <h3 class="class-heading">A. Precolonial Society</h3>
+
+        <p class="class-intro">
+            In many Tagalog and Visayan communities, people were
+            commonly grouped according to their social position.
+            The following terms should not be treated as identical
+            across every region.
+        </p>
+
+        <div class="class-grid">
+
+            <article class="class-card">
+                <span class="rank">Upper Class</span>
+                <h3>Datu / Maginoo</h3>
+                <p>
+                    The datu was the community leader, responsible
+                    for governance, settling disputes, maintaining
+                    alliances, and protecting the community.
+                    Maginoo referred to the Tagalog noble class.
+                </p>
+                <small>Role: Leadership and governance</small>
+            </article>
+
+            <article class="class-card">
+                <span class="rank">Free People</span>
+                <h3>Maharlika</h3>
+                <p>
+                    In Tagalog society, the maharlika were a
+                    privileged free warrior class who supported
+                    their datu and could be called upon for
+                    military service.
+                </p>
+                <small>Role: Military service and protection</small>
+            </article>
+
+            <article class="class-card">
+                <span class="rank">Free People</span>
+                <h3>Timawa</h3>
+                <p>
+                    In Visayan society, the timawa were free people
+                    who could serve as warriors and provide other
+                    services. Their status and duties varied
+                    across communities.
+                </p>
+                <small>Role: Warriors and community service</small>
+            </article>
+
+            <article class="class-card">
+                <span class="rank">Dependent Class</span>
+                <h3>Aliping Namamahay</h3>
+                <p>
+                    Dependents who maintained their own households
+                    and rendered service or tribute to their
+                    superiors. They had more independence than
+                    the aliping saguiguilid.
+                </p>
+                <small>Role: Labor and obligations to superiors</small>
+            </article>
+
+            <article class="class-card">
+                <span class="rank">Dependent Class</span>
+                <h3>Aliping Saguiguilid</h3>
+                <p>
+                    Dependents with a more restrictive status,
+                    often living in their superior's household
+                    and performing personal service.
+                </p>
+                <small>Role: Household and personal service</small>
+            </article>
+
+            <article class="class-card">
+                <span class="rank">Other Communities</span>
+                <h3>Traders and Artisans</h3>
+                <p>
+                    Skilled workers, craftspeople, farmers,
+                    fishers, and merchants contributed to
+                    production, exchange, and the everyday
+                    needs of their communities.
+                </p>
+                <small>Role: Production and commerce</small>
+            </article>
+
+        </div>
+
+        <div class="note">
+            <strong>Historical note:</strong> The meanings of
+            maharlika, timawa, and alipin varied by region and
+            period. In particular, maharlika in precolonial
+            Tagalog society should not be confused with the
+            modern use of the term. The precolonial social
+            structure was not exactly the same throughout
+            the Philippine archipelago.
+        </div>
+
+        <!-- SPANISH SOCIAL CLASSES -->
+
+        <div class="colonial-classes">
+            <h3 class="class-heading">B. Spanish Colonial Society</h3>
+
+            <p class="class-intro">
+                Under Spanish rule, colonial society developed
+                a different hierarchy based on ancestry,
+                legal classification, wealth, and political
+                privilege.
+            </p>
+
+            <div class="class-grid">
+
+                <article class="class-card">
+                    <span class="rank">Colonial Elite</span>
+                    <h3>Peninsulares</h3>
+                    <p>
+                        Spaniards born in Spain. They generally
+                        held the highest positions in colonial
+                        government and enjoyed considerable
+                        privileges.
+                    </p>
+                    <small>Role: High colonial officials and elites</small>
+                </article>
+
+                <article class="class-card">
+                    <span class="rank">Colonial Elite</span>
+                    <h3>Insulares / Creoles</h3>
+                    <p>
+                        People of Spanish ancestry born in
+                        the Philippines. They occupied
+                        important positions in colonial
+                        society, although peninsulares
+                        often had greater advantages.
+                    </p>
+                    <small>Role: Locally born Spanish elite</small>
+                </article>
+
+                <article class="class-card">
+                    <span class="rank">Local Elite</span>
+                    <h3>Principalia</h3>
+                    <p>
+                        The privileged Filipino local class,
+                        often descended from former datus
+                        and other established local families.
+                        They helped administer towns and
+                        collect taxes.
+                    </p>
+                    <small>Role: Local leadership and administration</small>
+                </article>
+
+                <article class="class-card">
+                    <span class="rank">Mixed Ancestry</span>
+                    <h3>Mestizos</h3>
+                    <p>
+                        People of mixed ancestry, including
+                        Spanish-Filipino and Chinese-Filipino
+                        families. Many became influential
+                        in business, landholding, and trade.
+                    </p>
+                    <small>Role: Commerce, business, and landholding</small>
+                </article>
+
+                <article class="class-card">
+                    <span class="rank">Majority Population</span>
+                    <h3>Indios</h3>
+                    <p>
+                        The colonial term used for the
+                        indigenous Filipino population.
+                        Many worked as farmers, fishers,
+                        laborers, and artisans and paid
+                        colonial tribute.
+                    </p>
+                    <small>Role: Agriculture, labor, and crafts</small>
+                </article>
+
+                <article class="class-card">
+                    <span class="rank">Trading Community</span>
+                    <h3>Sangleyes</h3>
+                    <p>
+                        The colonial term for Chinese people,
+                        particularly merchants and residents
+                        engaged in commerce and crafts.
+                        Some established families later
+                        became Chinese mestizos.
+                    </p>
+                    <small>Role: Trade, crafts, and business</small>
+                </article>
+
+            </div>
+
+            <div class="note">
+                <strong>Important distinction:</strong> These
+                colonial classifications were not simply
+                occupational groups or a perfect ranking
+                of every individual. Their legal privileges
+                and social position could vary according
+                to wealth, place, ancestry, and historical period.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ENDING -->
+
+<div class="ending">
+    <div class="eyebrow">The Beginning of Another Chapter</div>
+    <h2>A New Era Was Approaching.</h2>
+    <p>
+        By the nineteenth century, the Philippines had experienced
+        major political, economic, social, and religious changes.
+        Foreign trade was expanding, new ideas were circulating,
+        and Filipino society was changing. These developments
+        formed part of the historical background into which
+        José Rizal would be born.
+    </p>
+    <span class="birth-year">1861</span>
+    <p>Birth of José Protacio Rizal Mercado y Alonso Realonda</p>
+</div>
+
+<!-- REFERENCES -->
+
+<section class="sources" id="sources">
+    <div class="container">
+        <div class="section-heading">
+            <div class="section-number">04 — FURTHER READING</div>
+            <h2>Historical References</h2>
+            <p>
+                References for the historical information
+                presented throughout this timeline.
+            </p>
+        </div>
+
+        
+<div class="source-list">
+
+    <a href="https://www.nationalmuseum.gov.ph/2022/09/20/the-9th-to-10th-century-archaeological-evidence-of-maritime-relations-between-the-philippines-and-the-islands-of-southeast-asia/"
+       target="_blank" rel="noopener noreferrer">
+        <strong>01.</strong> National Museum of the Philippines.
+        The 9th to 10th Century Archaeological Evidence of
+        Maritime Relations Between the Philippines and the
+        Islands of Southeast Asia.
+    </a>
+
+    <a href="https://memory.nhcp.gov.ph/wp-content/uploads/2024/09/A-HISTORY-OF-THE-PHILIPPINES.pdf"
+       target="_blank" rel="noopener noreferrer">
+        <strong>02.</strong> National Historical Commission
+        of the Philippines. A History of the Philippines.
+    </a>
+
+    <a href="https://ncca.gov.ph/about-ncca-3/subcommissions/subcommission-on-cultural-communities-and-traditional-arts-sccta/central-cultural-communities/the-history-of-the-muslim-in-the-philippines/"
+       target="_blank" rel="noopener noreferrer">
+        <strong>03.</strong> National Commission for Culture
+        and the Arts. The History of the Muslim in the Philippines.
+    </a>
+
+    <a href="https://ncca.gov.ph/about-culture-and-arts/in-focus/philippines-gateway-to-the-orient-from-legazpi-to-malaspina/"
+       target="_blank" rel="noopener noreferrer">
+        <strong>04.</strong> National Commission for Culture
+        and the Arts. Philippines: Gateway to the Orient
+        from Legazpi to Malaspina.
+    </a>
+
+    <a href="https://www.metmuseum.org/ja/essays/the-manila-galleon-trade-1565-1815"
+       target="_blank" rel="noopener noreferrer">
+        <strong>05.</strong> The Metropolitan Museum of Art.
+        The Manila Galleon Trade (1565–1815).
+    </a>
+
+    <a href="https://www.loc.gov/resource/g8061s.ct000332/"
+       target="_blank" rel="noopener noreferrer">
+        <strong>06.</strong> Library of Congress.
+        The Attack of Manila, October 1762.
+    </a>
+
+    <a href="https://publishing.cdlib.org/ucpressebooks/public/book/sugar-and-the-origins-of-modern-philippine-society.html"
+       target="_blank" rel="noopener noreferrer">
+        <strong>07.</strong> Sugar and the Origins of Modern
+        Philippine Society. University of California Press.
+    </a>
+
+    <a href="https://asj.upd.edu.ph/mediabox/archive/ASJ-21-1983/buhler.pdf"
+       target="_blank" rel="noopener noreferrer">
+        <strong>08.</strong> The Inquilinos of Cavite and
+        Filipino Class Structure in the Late Nineteenth Century.
+        Asian Studies, University of the Philippines.
+    </a>
+
+    <a href="https://asj.upd.edu.ph/mediabox/archive/ASJ-09-01-1971/majul-social-background.pdf"
+       target="_blank" rel="noopener noreferrer">
+        <strong>09.</strong> Majul. The Social Background
+        of the Philippine Revolution. Asian Studies,
+        University of the Philippines.
+    </a>
+
+</div>
+
+    </div>
+</section>
+
+<footer>
+    <p>BEFORE RIZAL · A Philippine Historical Timeline</p>
+    <p>Educational project · Philippine History</p>
+</footer>
+
+</body>
+</html>
